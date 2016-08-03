@@ -15,7 +15,7 @@ Steps in short:
 
 ## 1. Upload your data to CARTO
 * Open http://carto.com, create new account there, or sign in with existing one
-* If you want to show your existing data, then import your map data to carto.com Editor/Builder.
+* If you want to show your existing data, then import your map data to carto.com Editor/Builder. See guides about about this in [CARTO Docs page](https://carto.com/docs/carto-editor/workflow/)
 * Then create new Map. You can use various thematic maps, or just set colors and other styles for your map. See how the map works on web. In fact you can use exactly same map image in web and mobile.
 * Finally click Share map, and in this page you will get a URL ending with viz.json, same what is used in Carto.js also.
 
