@@ -112,7 +112,7 @@ instead.*
 
 If you prepared (and shared) a Map in CARTO platform, then you can load it to the mobile. Use **NTCartoVisBuilder** for this. Note that it has to run in another thread, as it does online connections.
 
-CartoVisBuilder works as a parser for visualization, so you define callbacks for key elements of visualization to implement key data in the viz.json - adding map layers (most important), also you may want to set map center and zoom. This way you can control which aspects of Map are loaded in mobile, and can change some layer interpretation aspects, as sometimes you want your map to be a bit different on mobile, for visual or technical reasons. You write your own 
+CartoVisBuilder works as a parser for visualization, so you define callbacks for key elements of visualization to implement key data in the viz.json, like adding map layers (most important), also you may want to set map center and zoom. This way you can control which aspects of Map are loaded in mobile, and can change some layer interpretation aspects, as sometimes you want your map to be a bit different on mobile, for visual or technical reasons. 
 
 1. To make sure your app has all fonts CARTO uses add **carto-fonts.zip** file to your project. You can download [carto-fonts.zip](https://github.com/CartoDB/mobile-ios-samples/raw/master/AdvancedMap/Assets/carto-fonts.zip) from our iOs sample project. This is not needed if your Map does not have any texts.
 
