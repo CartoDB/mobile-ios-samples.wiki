@@ -100,6 +100,7 @@ instead.*
     Inspector**, and change the first parameter (Custom Class) to
     **NTMapView** (from the default UIView).
 
+![storyboard sample](https://developer.nutiteq.com/images/xcode_storyboard.png)
 
 ## Additional materials
 
