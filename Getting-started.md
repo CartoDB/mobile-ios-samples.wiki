@@ -165,7 +165,7 @@ CartoVisBuilder works as a parser for visualization, so you define callbacks for
 
 4. Run your app and it should show this map (if you use sample URL):
 
-![](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_viz_mobile.png?raw=true)
+![](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_viz_mobile.png?raw=true&bla)
 
 
 ## Additional materials
