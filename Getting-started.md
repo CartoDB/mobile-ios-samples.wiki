@@ -20,20 +20,20 @@ Steps in short:
 * Finally click Share map, and in this page you will get a URL ending with viz.json, same what is used in Carto.js also.
 
 ## 2. Create mobile app
-* Use Xcode to create new app Project. Just use any app type you like, Single View Application would be fine. 
+* Use Xcode to create new app Project. Just use any app type you like, _Single View Application_ would be fine. Choose **Objective-C** as app type for now.
 
 ## 3. Create license key for your app
 * For your own app or new app take a note of the **Bundle Identifier** of your app - this was given in previous step. You define it in the app project when you add app, usually something something in com._yourcompany.yourapp_ format
-* Open carto.com and go to **Settings** (your avatar icon) > **Your API Keys**. You should find **Mobile Apps** tab, where you can add new apps.
-* Add new app, select _iOS_ as type and provide your app id from your project. This will generate you License Key what you need for your code
+* Open carto.com and go to **Settings** (your avatar icon in top right of Dashboard) > **Your API Keys**. You should find **Mobile Apps** tab, where you can add new apps. _If you do not have Mobile Apps, then contact mobile-support@carto.com to activate it._
+* Add new app, select _iOS_ as type and provide your Bundle ID. This will generate you _License Key_ what you need for your code
 
 
 ## 4. Add CARTO Mobile SDK to your app project.
 
  1. Get SDK package latest dev build: [sdk4-ios-snapshot-latest.zip](https://nutifront.s3.amazonaws.com/sdk_snapshots/sdk4-ios-snapshot-latest.zip)
- 2. Unzip it and copy *CartoMobileSDK.framework* to the Xcode project root folder. Be sure to link the binary with your library (Build Phases > Link Binary with Libraries)
- 3. The following binaries need to be linked as well: GLKit.framework, libz.tbd
- 4. Add **nutibright-v3.zip** to your project as well. It is located in the same .zip file you just downloaded and extracted
+ 2. Unzip it and copy *CartoMobileSDK.framework* to the Xcode project root folder. If you drag-drop it to Xcode project browser's root, then it should link it automatically with your library. Check that you have it in _Build Phases > Link Binary with Libraries_ to be sure
+ 3. The following binaries need to be linked as well: **GLKit.framework**, **libz**.tbd
+ 4. Copy **nutibright-v3.zip** to your project as well. It is located in the same .zip file of SDK you just downloaded and extracted.
 
 ## 5. Add MapView to your app.
 
@@ -42,24 +42,24 @@ sure it is Objective C++, not plain Objective C class*
 
 1.  **Rename** ‘ViewController.m’ (comes with template) to
     ‘ViewController.mm’ to avoid compilation issues
-2.  Make **ViewController.h** to extend **GLKViewController** instead of
+2.  Add import of CartoMobileSDK/CartoMobileSDK.h
+3.  Make **ViewController.h** to extend **GLKViewController** instead of
     UIViewController
-3.  Replace **YOUR\_LICENSE\_KEY** with your license key in code below.
-    For this you need to register your app in your Carto web account, under **API keys** section.
+4.  Replace **YOUR\_LICENSE\_KEY** with your license key in code below.
+    For this you need to register your app in your CARTO web account, under **API keys** section.
     
-``` {.brush: .objc}
+```ObjectiveC
 #import <UIKit/UIKit.h>
 #import <CartoMobileSDK/CartoMobileSDK.h>
 
 @interface ViewController : GLKViewController
-
 
 @end
 ```
 
 and implementation **ViewController.mm** :
 
-``` {.brush: .objc}
+```ObjectiveC
 #import "ViewController.h"
 
 @implementation ViewController
