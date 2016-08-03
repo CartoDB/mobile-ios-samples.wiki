@@ -11,7 +11,6 @@ Steps in short:
 5. Add CARTO MapView to your app
 6. Configure map using viz.json of your CARTO visualization (optional)
 7. Add additional data: pins, user location etc to the map
-8. Download base map offline
 
 ## 1. Upload your data to CARTO
 * Open http://carto.com, create new account there, or sign in with existing one
@@ -191,6 +190,9 @@ You can add Points, Markers, Polylines, Polygons, even 3D objects to the map wit
     NTMarker* marker = [[NTMarker alloc] initWithPos:pos style:sharedMarkerStyle];
     [vectorDataSource add:marker];
 ```
+
+Result should look like this:
+![pin sample](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_pin_mobile.png)
 
 ## Additional materials
 
