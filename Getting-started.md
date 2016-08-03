@@ -58,7 +58,6 @@ and implementation **ViewController.mm** :
 ``` {.brush: .objc}
 
 #import "ViewController.h"
-#import 
 
 @implementation ViewController
 
@@ -70,20 +69,22 @@ and implementation **ViewController.mm** :
 }
 
 
-- (void)viewDidLoad
-{
-
- [super viewDidLoad];
-  // minimal map definition code 
-
-  // The storyboard has NTMapView connected as a view
-  NTMapView* mapView = (NTMapView*) self.view;
-
-  // Create online vector tile layer, use style asset embedded in the project
-  NTVectorTileLayer* vectorTileLayer = [[NTCartoOnlineVectorTileLayer alloc] initWithSource: @"carto.osm" styleAssetName:@"nutibright-v3.zip"];
-
-  // Add vector tile layer
-  [[mapView getLayers] add:vectorTileLayer];
+- (void)viewDidLoad {
+    
+    [super viewDidLoad];
+    // minimal map definition code
+    
+    // The storyboard has NTMapView connected as a view
+    NTMapView* mapView = (NTMapView*) self.view;
+    
+    // Create online vector tile layer, use style asset embedded in the project
+    NTBinaryData* styleData = [NTAssetUtils loadAsset:@"nutibright-v3.zip"];
+    NTAssetPackage* assetPackage = [[NTZippedAssetPackage alloc] initWithZipData:styleData];
+    NTVectorTileLayer* vectorTileLayer = [[NTCartoOnlineVectorTileLayer alloc] initWithSource: @"carto.osm" styleAssetPackage:assetPackage];
+    
+    // Add vector tile layer
+    [[mapView getLayers] add:vectorTileLayer];
+}
 
 @end
 ```
