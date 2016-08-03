@@ -31,7 +31,8 @@ Steps in short:
 ## 4. Add CARTO Mobile SDK to your app project.
 
  1. Get SDK package latest dev build: [sdk4-ios-snapshot-latest.zip](https://nutifront.s3.amazonaws.com/sdk_snapshots/sdk4-ios-snapshot-latest.zip)
- 1. Unzip it and copy *CartoMobileSDK.framework* to the Xcode project root folder
+ 2. Unzip it and copy *CartoMobileSDK.framework* to the Xcode project root folder. Be sure to link the binary with your library (Build Phases > Link Binary with Libraries)
+ 3. The following binaries need to be linked as well: GLKit.framework, libz.tbd
 
 ## 5. Add MapView to your app.
 
