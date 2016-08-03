@@ -53,10 +53,6 @@ sure it is Objective C++, not plain Objective C class*
 
 
 @end
-
-@interface ViewController : GLKViewController
-
-@end
 ```
 
 and implementation **ViewController.mm** :
