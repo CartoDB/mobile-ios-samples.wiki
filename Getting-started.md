@@ -163,6 +163,11 @@ CartoVisBuilder works as a parser for visualization, so you define callbacks for
     });
 ```
 
+4. Run your app and it should show this map (if you use sample URL):
+
+![](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_viz_mobile.png?raw=true)
+
+
 ## Additional materials
 
 Mobile SDK API Reference for iOs: see _docObjC_ folder inside SDK .zip folder for HTML docs. Currently you need to browse this manually separately.
