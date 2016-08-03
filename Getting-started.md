@@ -83,7 +83,7 @@ and implementation **ViewController.mm** :
     // Create online vector tile layer, use style asset embedded in the project
     NTBinaryData* styleData = [NTAssetUtils loadAsset:@"nutibright-v3.zip"];
     NTAssetPackage* assetPackage = [[NTZippedAssetPackage alloc] initWithZipData:styleData];
-    NTVectorTileLayer* vectorTileLayer = [[NTCartoOnlineVectorTileLayer alloc] initWithSource: @"carto.osm" styleAssetPackage:assetPackage];
+    NTVectorTileLayer* vectorTileLayer = [[NTCartoOnlineVectorTileLayer alloc] initWithSource: @"nutiteq.osm" styleAssetPackage:assetPackage];
     
     // Add vector tile layer
     [[mapView getLayers] add:vectorTileLayer];
