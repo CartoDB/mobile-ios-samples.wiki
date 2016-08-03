@@ -8,10 +8,10 @@ Steps in short:
 2. Create minimal mobile app
 3. Create a license key for your app in carto.com keys management
 4. Add CARTO Mobile SDK to your app as dependency
-4. Add CARTO MapView to your app
-5. Configure map using viz.json of your CARTO visualization (optional)
-6. Add additional data: pins, user location etc to the map
-7. Download base map offline
+5. Add CARTO MapView to your app
+6. Configure map using viz.json of your CARTO visualization (optional)
+7. Add additional data: pins, user location etc to the map
+8. Download base map offline
 
 ## 1. Upload your data to CARTO
 * Open http://carto.com, create new account there, or sign in with existing one
@@ -105,6 +105,63 @@ instead.*
     **NTMapView** (from the default UIView).
 
 ![storyboard sample](https://developer.nutiteq.com/images/xcode_storyboard.png)
+
+6. Run your app and it should show you map.
+
+## 6. Load CARTO visualization
+
+If you prepared (and shared) a Map in CARTO platform, then you can load it to the mobile. Use **NTCartoVisBuilder** for this. Note that it has to run in another thread, as it does online connections.
+
+CartoVisBuilder works as a parser for visualization, so you define callbacks for key elements of visualization to implement key data in the viz.json - adding map layers (most important), also you may want to set map center and zoom. This way you can control which aspects of Map are loaded in mobile, and can change some layer interpretation aspects, as sometimes you want your map to be a bit different on mobile, for visual or technical reasons. You write your own 
+
+1. To make sure your app has all fonts CARTO uses add **carto-fonts.zip** file to your project. You can download [carto-fonts.zip](https://github.com/CartoDB/mobile-ios-samples/raw/master/AdvancedMap/Assets/carto-fonts.zip) from our iOs sample project. This is not needed if your Map does not have any texts.
+
+2. A typical/minimal _CartoVisBuilder_ implementation, you can append it to your main ViewController.mm
+
+```ObjectiveC
+@implementation MyCartoVisBuilder
+
+// methods to set map center and zoom based on defined map
+-(void)setCenter:(NTMapPos *)mapPos
+{
+    [self.mapView setFocusPos:[[[self.mapView getOptions] getBaseProjection] fromWgs84:mapPos] durationSeconds:1.0f];
+}
+
+-(void)setZoom:(float)zoom
+{
+    [self.mapView setZoom:zoom durationSeconds:1.0f];
+}
+
+// Add a layer to the map view
+-(void)addLayer:(NTLayer *)layer attributes:(NTVariant *)attributes
+{
+    [[self.mapView getLayers] add:layer];
+}
+
+@end
+```
+
+3. Load CARTO vizualisation. As it has online connection, then make sure it runs on background thread:
+
+```ObjectiveC
+ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
+        // just make sure no other layers are on map
+        [[mapView getLayers] clear];
+        
+        // Create VIS loader
+        NTCartoVisLoader* loader = [[NTCartoVisLoader alloc] init];
+        
+        // Load fonts package, this has all fonts you may need.
+        [loader setVectorTileAssetPackage:[[NTZippedAssetPackage alloc] initWithZipData:[NTAssetUtils loadAsset:@"carto-fonts.zip"]]];
+        [loader setDefaultVectorLayerMode:YES];
+        MyCartoVisBuilder* visBuilder = [[MyCartoVisBuilder alloc] init];
+        visBuilder.mapView = mapView;
+
+        // Use your Map URL in next line, you get it from Share Map page. Here is a basic working sample:
+        [loader loadVis:visBuilder visURL:@"http://documentation.carto.com/api/v2/viz/2b13c956-e7c1-11e2-806b-5404a6a683d5/viz.json"];
+        
+    });
+```
 
 ## Additional materials
 
