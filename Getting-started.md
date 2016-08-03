@@ -165,8 +165,32 @@ CartoVisBuilder works as a parser for visualization, so you define callbacks for
 
 4. Run your app and it should show this map (if you use sample URL):
 
-![](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_viz_mobile.png?raw=true&bla)
+![](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_viz_mobile.png?aa)
 
+## 7. Add a Marker to the map
+
+You can add Points, Markers, Polylines, Polygons, even 3D objects to the map with our SDK. Here is most basic sample: add simple Marker. With our SDK you do not add directly objects to map, as we try to keep them organized as Layers. So you add first a special in-memory _data source_ where objects are kept, then a _VectorLayer_ which uses the DataSource, and finally add the Layer to the map. For Markers in VectorLayer you need to define also style.
+
+```ObjectiveC
+    // Initialize a local vector data source
+    NTProjection* proj = [[mapView getOptions] getBaseProjection];
+    NTLocalVectorDataSource* vectorDataSource = [[NTLocalVectorDataSource alloc] initWithProjection:proj];
+    // Initialize a vector layer with the previous data source
+    NTVectorLayer* vectorLayer = [[NTVectorLayer alloc] initWithDataSource:vectorDataSource];
+    // Add the previous vector layer to the map
+    [[mapView getLayers] add:vectorLayer];
+
+    // Create a marker style
+    NTMarkerStyleBuilder* markerStyleBuilder = [[NTMarkerStyleBuilder alloc] init];
+    [markerStyleBuilder setSize:30];
+    [markerStyleBuilder setColor:[[NTColor alloc] initWithColor:0xFF00FF00]];
+    NTMarkerStyle* sharedMarkerStyle = [markerStyleBuilder buildStyle];
+    
+    // Define position and add the marker to the Datasource (which is already in a Layer and MapView)
+    NTMapPos* pos = [proj fromWgs84:[[NTMapPos alloc] initWithX:24.646469 y:59.426939]];
+    NTMarker* marker = [[NTMarker alloc] initWithPos:pos style:sharedMarkerStyle];
+    [vectorDataSource add:marker];
+```
 
 ## Additional materials
 
