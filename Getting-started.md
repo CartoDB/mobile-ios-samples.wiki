@@ -46,7 +46,13 @@ sure it is Objective C++, not plain Objective C class*
     For this you need to register your app in your Carto web account, under **API keys** section.
     
 ``` {.brush: .objc}
-#import 
+#import <UIKit/UIKit.h>
+#import <CartoMobileSDK/CartoMobileSDK.h>
+
+@interface ViewController : GLKViewController
+
+
+@end
 
 @interface ViewController : GLKViewController
 
@@ -56,7 +62,6 @@ sure it is Objective C++, not plain Objective C class*
 and implementation **ViewController.mm** :
 
 ``` {.brush: .objc}
-
 #import "ViewController.h"
 
 @implementation ViewController
