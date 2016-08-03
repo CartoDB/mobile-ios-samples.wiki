@@ -24,7 +24,7 @@ Steps in short:
 
 ## 3. Create license key for your app
 * For your own app or new app take a note of the **Bundle Identifier** of your app - this was given in previous step. You define it in the app project when you add app, usually something something in com._yourcompany.yourapp_ format
-* Open carto.com and go to **Settings > Your API Keys**. You should find **Mobile Apps** tab, where you can add new apps.
+* Open carto.com and go to **Settings** (your avatar icon) > **Your API Keys**. You should find **Mobile Apps** tab, where you can add new apps.
 * Add new app, select _iOS_ as type and provide your app id from your project. This will generate you License Key what you need for your code
 
 
