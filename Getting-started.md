@@ -121,6 +121,13 @@ CartoVisBuilder works as a parser for visualization, so you define callbacks for
 2. A typical/minimal _CartoVisBuilder_ implementation, you can append it to your main ViewController.mm
 
 ```ObjectiveC
+
+@interface MyCartoVisBuilder : NTCartoVisBuilder
+
+@property NTMapView* mapView;
+
+@end
+
 @implementation MyCartoVisBuilder
 
 // methods to set map center and zoom based on defined map
