@@ -33,6 +33,9 @@ Steps in short:
  2. Unzip it and copy *CartoMobileSDK.framework* to the Xcode project root folder. If you drag-drop it to Xcode project browser's root, then it should link it automatically with your library. Check that you have it in _Build Phases > Link Binary with Libraries_ to be sure
  3. The following binaries need to be linked as well: **GLKit.framework**, **libz**.tbd
  4. Copy **nutibright-v3.zip** to your project as well. It is located in the same .zip file of SDK you just downloaded and extracted.
+ 5. Check that your project looks similar to this:
+
+![Xcode project](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_xcode_project.png?raw=true)
 
 ## 5. Add MapView to your app.
 
