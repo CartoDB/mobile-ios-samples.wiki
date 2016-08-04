@@ -103,7 +103,7 @@ instead.*
     Inspector**, and change the first parameter (Custom Class) to
     **NTMapView** (from the default UIView).
 
-![storyboard sample](https://developer.nutiteq.com/images/xcode_storyboard.png)
+![storyboard sample](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_xcode_storyboard.png?raw=true)
 
 6. Run your app and it should show you map.
 
