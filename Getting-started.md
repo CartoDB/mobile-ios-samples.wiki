@@ -195,6 +195,7 @@ You can add Points, Markers, Polylines, Polygons, even 3D objects to the map wit
 ```
 
 Result should look like this:
+
 ![pin sample](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_pin_mobile.png)
 
 ## Additional materials
