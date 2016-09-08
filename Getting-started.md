@@ -207,7 +207,7 @@ Result should look like this:
 
 ## Additional materials
 
-Mobile SDK API Reference for iOs: see _docObjC_ folder inside SDK .zip folder for HTML docs. Currently you need to browse this manually separately.
+Mobile SDK API Reference for iOs: http://cartodb.github.io/mobile-ios-samples/ , or see _docObjC_ folder inside SDK .zip folder.
 
 We have sample apps for all major mobile platforms:
 
