@@ -35,7 +35,7 @@ Steps in short:
  4. Copy **nutibright-v3.zip** to your project as well. It is located in the same .zip file of SDK you just downloaded and extracted.
  5. Check that your project looks similar to this:
 
-![Xcode project](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_xcode_project.png?raw=true)
+![Xcode project](https://github.com/CartoDB/mobile-ios-samples/blob/master/wiki_images/sample_xcode_project.png?raw=true)
 
 ## 5. Add MapView to your app.
 
@@ -106,7 +106,7 @@ instead.*
     Inspector**, and change the first parameter (Custom Class) to
     **NTMapView** (from the default UIView).
 
-![storyboard sample](https://github.com/CartoDB/mobile-ios-samples/blob/master/sample_xcode_storyboard.png?raw=true)
+![storyboard sample](https://github.com/CartoDB/mobile-ios-samples/blob/master/wiki_images/sample_xcode_storyboard.png?raw=true)
 
 6. Run your app and it should show you map.
 
@@ -174,7 +174,7 @@ CartoVisBuilder works as a parser for visualization, so you define callbacks for
 
 4. Run your app and it should show this map (if you use sample URL):
 
-![](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_viz_mobile.png?aa)
+![](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/wiki_images/sample_viz_mobile.png?aa)
 
 ## 7. Add a Marker to the map
 
@@ -203,7 +203,7 @@ You can add Points, Markers, Polylines, Polygons, even 3D objects to the map wit
 
 Result should look like this:
 
-![pin sample](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/sample_pin_mobile.png)
+![pin sample](https://raw.githubusercontent.com/CartoDB/mobile-ios-samples/master/wiki_images/sample_pin_mobile.png)
 
 ## Additional materials
 
